@@ -90,7 +90,6 @@ function createGameCard(game){const card=document.createElement('a');card.classN
         localStorage.setItem('fitboy-music','on');
         updateButton();
       }catch(error){
-        enabled=false;
         updateButton();
       }
     }
@@ -109,9 +108,12 @@ function createGameCard(game){const card=document.createElement('a');card.classN
     updateButton();
     if(enabled){
       startMusic();
-      document.addEventListener('pointerdown',()=>{
+      const unlockOnGesture=(event)=>{
+        if(event.target.closest('.music-toggle'))return;
+        document.removeEventListener('pointerdown',unlockOnGesture);
         if(enabled&&audioContext&&audioContext.state!=='running')startMusic();
-      },{once:true,passive:true});
+      };
+      document.addEventListener('pointerdown',unlockOnGesture,{passive:true});
     }
   });
 
