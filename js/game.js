@@ -69,7 +69,7 @@
       copy.append(heading,gallery);
     }
 
-    const destination=game.officialUrl||game.downloadUrl;
+    const destination=game.gameUrl;
     if(destination){
       let validUrl=null;
       try{
@@ -107,16 +107,16 @@
         copy.append(button);
         const note=document.createElement('p');
         note.className='download-note';
-        note.textContent='Click DOWNLOAD, wait 10 seconds, then click GO TO PAGE to continue to the official game page.';
+        note.textContent='Click DOWNLOAD, wait 10 seconds, then click GO TO PAGE to continue to the game page.';
         copy.append(note);
       }else{
         const note=document.createElement('p');
-        note.textContent='A valid official game page URL is not available.';
+        note.textContent='A valid game page URL is not available.';
         copy.append(note);
       }
     }else{
       const note=document.createElement('p');
-      note.textContent='Official game page link will be added soon.';
+      note.textContent='Game URL will be added soon.';
       copy.append(note);
     }
 
