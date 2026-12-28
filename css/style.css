@@ -354,3 +354,53 @@ main, footer { width: 100%; }
   .game-info h3 { font-size: 13px; }
   .meta { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Navigation alignment, music control and compact utility button */
+.navbar{gap:clamp(10px,2vw,24px);min-width:0}
+.navbar nav{align-items:center;justify-content:center;flex:1;min-width:0;flex-wrap:wrap}
+.navbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-shrink:0}
+.navbar-actions .theme-toggle,.music-toggle{width:42px;height:42px;min-width:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--accent);border-radius:50%;background:transparent;color:#183b55;font-size:19px;line-height:1;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.music-toggle{position:relative;gap:2px}
+.navbar-actions .theme-toggle:hover,.music-toggle:hover{transform:translateY(-2px);background:rgba(66,169,203,.13);box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.music-toggle.is-playing{background:var(--accent);color:#fff;box-shadow:0 0 0 4px rgba(66,169,203,.13),0 5px 18px rgba(66,169,203,.25)}
+.music-eq{height:14px;display:none;align-items:center;gap:2px}
+.music-toggle.is-playing .music-eq{display:flex}
+.music-eq b{width:2px;height:5px;border-radius:2px;background:currentColor;animation:fitboy-eq .65s ease-in-out infinite alternate}
+.music-eq b:nth-child(2){height:11px;animation-delay:.18s}
+.music-eq b:nth-child(3){height:7px;animation-delay:.34s}
+.music-toggle.is-playing>span{display:none}
+@keyframes fitboy-eq{to{transform:scaleY(.35)}}
+.back-to-top{position:fixed;right:24px;bottom:24px;z-index:8;width:46px;height:46px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:var(--accent);color:#fff;font-size:23px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.24);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .22s,transform .22s,visibility .22s}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.library-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sort-control{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:1px}
+.sort-control select{min-height:42px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:10px;background:#102f47;color:#fff;font:inherit}
+.detail-layout{grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.detail-copy{min-width:0}
+.detail-copy .download-btn{max-width:100%}
+.game-grid>*{min-width:0}
+.game-info h3{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .navbar{height:auto;min-height:70px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px}
+  .navbar nav{order:3;flex:1 0 100%;justify-content:center;padding-top:5px;gap:clamp(12px,4vw,24px)}
+  .navbar-actions{margin-left:auto}
+  .navbar nav a{white-space:nowrap}
+  .detail-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .detail-copy{width:100%}
+  .library-controls{justify-content:center}
+}
+@media(max-width:420px){
+  .navbar{padding:9px 10px}
+  .brand-name{font-size:17px}
+  .brand-image{width:48px;height:44px}
+  .navbar-actions{gap:6px}
+  .navbar-actions .theme-toggle,.music-toggle{width:38px;height:38px;min-width:38px}
+  .navbar nav{gap:12px}
+  .navbar nav a{font-size:12px}
+  .back-to-top{right:14px;bottom:14px;width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  .music-eq b{animation:none}
+  .back-to-top{transition:none}
+}
