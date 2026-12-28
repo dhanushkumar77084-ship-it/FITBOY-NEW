@@ -90,6 +90,21 @@
         progress.innerHTML='<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"></circle><circle class="progress-value" cx="36" cy="36" r="30"></circle></svg><strong>10</strong>';
         const number=progress.querySelector('strong');
         const ring=progress.querySelector('.progress-value');
+        button.setAttribute('aria-label','Start download link countdown');
+        button.addEventListener('pointermove',(event)=>{
+          const bounds=button.getBoundingClientRect();
+          button.style.setProperty('--pointer-x',((event.clientX-bounds.left)/bounds.width*100)+'%');
+          button.style.setProperty('--pointer-y',((event.clientY-bounds.top)/bounds.height*100)+'%');
+        });
+        button.addEventListener('pointerdown',(event)=>{
+          const bounds=button.getBoundingClientRect();
+          const ripple=document.createElement('span');
+          ripple.className='download-ripple';
+          ripple.style.left=(event.clientX-bounds.left)+'px';
+          ripple.style.top=(event.clientY-bounds.top)+'px';
+          button.append(ripple);
+          ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
+        });
         button.addEventListener('click',()=>{
           if(button.dataset.ready==='true'){
             window.location.assign(validUrl);
@@ -97,18 +112,27 @@
           }
           if(countdown)return;
           progress.classList.add('visible');
+          progress.setAttribute('aria-live','polite');
+          copy.insertBefore(progress,button);
           button.disabled=true;
-          button.textContent='PLEASE WAIT';
+          button.dataset.loading='true';
+          button.setAttribute('aria-label','Download link preparing. '+remaining+' seconds remaining');
+          button.textContent='PREPARING LINK';
           countdown=window.setInterval(()=>{
             remaining-=1;
-            number.textContent=String(Math.max(remaining,0));
+            const shown=Math.max(remaining,0);
+            number.textContent=String(shown);
+            progress.setAttribute('aria-label','Download link ready in '+shown+' seconds');
+            button.setAttribute('aria-label','Download link preparing. '+shown+' seconds remaining');
             ring.style.strokeDashoffset=String(188.5-(188.5*(10-remaining)/10));
             if(remaining<=0){
               window.clearInterval(countdown);
               countdown=null;
               progress.classList.remove('visible');
               button.dataset.ready='true';
+              button.dataset.loading='false';
               button.disabled=false;
+              button.setAttribute('aria-label','Go to game content');
               button.textContent='GO TO CONTENT ↗';
             }
           },1000);
