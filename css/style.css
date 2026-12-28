@@ -136,3 +136,152 @@
     transform: none;
   }
 }
+
+
+/* FITBOY download button — tactile, responsive micro-interactions */
+.download-btn {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  overflow: hidden;
+  padding: 16px 28px;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255,255,255,.3), transparent 34%),
+    linear-gradient(120deg, #278db4, #42a9cb 48%, #287da8);
+  background-size: auto, 200% 100%;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.15px;
+  box-shadow: 0 12px 28px rgba(20,116,157,.32), inset 0 1px 0 rgba(255,255,255,.24);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .18s ease, box-shadow .25s ease, filter .25s ease, background-position .5s ease;
+}
+.download-btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -70%;
+  left: -45%;
+  width: 38%;
+  height: 240%;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
+  transition: left .65s cubic-bezier(.2,.7,.2,1);
+  pointer-events: none;
+}
+.download-btn::after {
+  content: "↗";
+  font-size: 17px;
+  line-height: 1;
+  transition: transform .25s ease;
+}
+.download-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background-position: var(--pointer-x) var(--pointer-y), 100% 0;
+  box-shadow: 0 16px 34px rgba(20,116,157,.42), inset 0 1px 0 rgba(255,255,255,.3);
+  filter: saturate(1.12);
+}
+.download-btn:hover:not(:disabled)::before {
+  left: 120%;
+}
+.download-btn:hover:not(:disabled)::after {
+  transform: translate(3px,-2px);
+}
+.download-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(.975);
+  box-shadow: 0 5px 14px rgba(20,116,157,.3);
+}
+.download-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.download-btn:disabled {
+  opacity: 1;
+  cursor: progress;
+  filter: saturate(.82);
+  box-shadow: 0 7px 18px rgba(20,116,157,.2);
+}
+.download-btn[data-loading="true"]::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: fitboy-btn-spin .8s linear infinite;
+}
+.download-btn[data-ready="true"] {
+  background:
+    radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255,255,255,.28), transparent 34%),
+    linear-gradient(120deg, #168b85, #27b5a5 52%, #168b85);
+  box-shadow: 0 12px 30px rgba(25,174,155,.28), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.download-btn[data-ready="true"]::after {
+  content: "✓";
+}
+.download-ripple {
+  position: absolute;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.55);
+  transform: translate(-50%,-50%) scale(0);
+  pointer-events: none;
+  animation: fitboy-download-ripple .55s ease-out forwards;
+}
+@keyframes fitboy-download-ripple {
+  to { transform: translate(-50%,-50%) scale(19); opacity: 0; }
+}
+@keyframes fitboy-btn-spin {
+  to { transform: rotate(360deg); }
+}
+.download-progress.visible {
+  margin: 18px 0 14px;
+  filter: drop-shadow(0 5px 14px rgba(66,169,203,.25));
+}
+.download-progress strong {
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: none) {
+  .download-btn:active:not(:disabled) {
+    transform: scale(.96);
+    filter: brightness(1.12);
+  }
+}
+@media (max-width: 600px) {
+  .download-btn {
+    width: 100%;
+    min-height: 56px;
+    border-radius: 14px;
+  }
+  .download-progress.visible {
+    margin: 20px auto 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .download-btn,
+  .download-btn::before,
+  .download-btn::after {
+    transition: none !important;
+  }
+  .download-btn[data-loading="true"]::after,
+  .download-ripple {
+    animation: none !important;
+  }
+  .download-btn:hover:not(:disabled),
+  .download-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
