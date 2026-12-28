@@ -5,6 +5,7 @@ const emptyState=document.querySelector('#empty-state');
 
 let allGames=[];
 let activeGenre='All';
+let activeSort='featured';
 
 function makeGameCard(game){
   const card=document.createElement('a');
@@ -67,9 +68,21 @@ function renderGames(){
     const matchesGenre=activeGenre==='All'||game.genre===activeGenre;
     return matchesText&&matchesGenre;
   });
+  const sorted=[...filtered];
+  if(activeSort==='az')sorted.sort((a,b)=>a.name.localeCompare(b.name));
+  if(activeSort==='za')sorted.sort((a,b)=>b.name.localeCompare(a.name));
+  if(activeSort==='newest'||activeSort==='oldest'){
+    sorted.sort((a,b)=>{
+      const dateA=Date.parse(a.releaseDate)||0;
+      const dateB=Date.parse(b.releaseDate)||0;
+      return activeSort==='newest'?dateB-dateA:dateA-dateB;
+    });
+  }
 
-  grid.replaceChildren(...filtered.map(makeGameCard));
-  if(emptyState)emptyState.hidden=filtered.length!==0;
+  grid.replaceChildren(...sorted.map(makeGameCard));
+  const count=document.querySelector('#results-count');
+  if(count)count.textContent=sorted.length===1?'1 GAME FOUND':sorted.length+' GAMES FOUND';
+  if(emptyState)emptyState.hidden=sorted.length!==0;
 }
 
 (async()=>{
@@ -80,6 +93,11 @@ function renderGames(){
     renderGenres();
     renderGames();
     searchInput?.addEventListener('input',renderGames);
+    const sortSelect=document.querySelector('#game-sort');
+    sortSelect?.addEventListener('change',()=>{
+      activeSort=sortSelect.value;
+      renderGames();
+    });
   }catch(error){
     grid.replaceChildren();
     if(emptyState){
