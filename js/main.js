@@ -65,10 +65,11 @@ function createGameCard(game){const card=document.createElement('a');card.classN
       chordIndex++;
     }
     function updateButton(){
-      music.classList.toggle('is-playing',enabled&&audioContext?.state==='running');
-      music.setAttribute('aria-pressed',String(enabled));
-      music.setAttribute('aria-label',enabled?'Mute background music':'Turn background music on');
-      music.title=enabled?'Mute background music':'Play background music';
+      const isPlaying=enabled&&audioContext?.state==='running';
+      music.classList.toggle('is-playing',isPlaying);
+      music.setAttribute('aria-pressed',String(isPlaying));
+      music.setAttribute('aria-label',isPlaying?'Mute background music':'Play background music');
+      music.title=isPlaying?'Mute background music':'Play background music';
     }
     async function startMusic(){
       try{
@@ -102,7 +103,7 @@ function createGameCard(game){const card=document.createElement('a');card.classN
       updateButton();
     }
     music.addEventListener('click',()=>{
-      if(enabled){stopMusic();return;}
+      if(enabled&&audioContext?.state==='running'){stopMusic();return;}
       startMusic();
     });
     updateButton();
