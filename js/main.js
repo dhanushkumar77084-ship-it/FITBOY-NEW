@@ -22,97 +22,50 @@ function createGameCard(game){const card=document.createElement('a');card.classN
     music.title='Background music';
     actions.append(music);
 
-    let audioContext=null;
-    let master=null;
-    let notesTimer=null;
-    let chordTimer=null;
-    let noteIndex=0;
+    const audio=new Audio('music/fitboy-theme.mp3');
+    audio.loop=true;
+    audio.preload='auto';
+    audio.volume=0.35;
     let enabled=localStorage.getItem('fitboy-music')!=='off';
-    const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,246.94,311.13,369.99,311.13];
-    const chords=[[130.81,164.81,196],[146.83,174.61,220],[110,138.59,164.81],[123.47,155.56,185]];
-    let chordIndex=0;
 
-    function playNote(){
-      if(!audioContext||!master||audioContext.state!=='running')return;
-      const now=audioContext.currentTime;
-      const osc=audioContext.createOscillator();
-      const gain=audioContext.createGain();
-      osc.type='sine';
-      osc.frequency.value=melody[noteIndex%melody.length];
-      gain.gain.setValueAtTime(0.0001,now);
-      gain.gain.exponentialRampToValueAtTime(0.025,now+0.045);
-      gain.gain.exponentialRampToValueAtTime(0.0001,now+0.42);
-      osc.connect(gain);gain.connect(master);
-      osc.start(now);osc.stop(now+0.44);
-      noteIndex++;
-    }
-    function setChord(){
-      if(!audioContext||!master||audioContext.state!=='running')return;
-      const now=audioContext.currentTime;
-      const chord=chords[chordIndex%chords.length];
-      chord.forEach((frequency,index)=>{
-        const osc=audioContext.createOscillator();
-        const gain=audioContext.createGain();
-        osc.type=index===1?'triangle':'sine';
-        osc.frequency.value=frequency/2;
-        gain.gain.setValueAtTime(0.0001,now);
-        gain.gain.linearRampToValueAtTime(0.008,now+1.2);
-        gain.gain.setValueAtTime(0.008,now+6.4);
-        gain.gain.linearRampToValueAtTime(0.0001,now+7.8);
-        osc.connect(gain);gain.connect(master);
-        osc.start(now);osc.stop(now+7.85);
-      });
-      chordIndex++;
-    }
     function updateButton(){
-      const isPlaying=enabled&&audioContext?.state==='running';
+      const isPlaying=enabled&&!audio.paused&&!audio.muted;
       music.classList.toggle('is-playing',isPlaying);
       music.setAttribute('aria-pressed',String(isPlaying));
       music.setAttribute('aria-label',isPlaying?'Mute background music':'Play background music');
       music.title=isPlaying?'Mute background music':'Play background music';
     }
     async function startMusic(){
+      enabled=true;
+      audio.muted=false;
       try{
-        const AudioCtx=window.AudioContext||window.webkitAudioContext;
-        if(!AudioCtx)return;
-        if(!audioContext){
-          audioContext=new AudioCtx();
-          master=audioContext.createGain();
-          master.gain.value=0.42;
-          master.connect(audioContext.destination);
-        }
-        await audioContext.resume();
-        if(notesTimer)clearInterval(notesTimer);
-        if(chordTimer)clearInterval(chordTimer);
-        playNote();setChord();
-        notesTimer=setInterval(playNote,520);
-        chordTimer=setInterval(setChord,8000);
-        enabled=true;
+        await audio.play();
         localStorage.setItem('fitboy-music','on');
-        updateButton();
       }catch(error){
-        updateButton();
+        // Browsers may block autoplay until the visitor interacts with the page.
       }
+      updateButton();
     }
     function stopMusic(){
       enabled=false;
+      audio.pause();
       localStorage.setItem('fitboy-music','off');
-      if(notesTimer)clearInterval(notesTimer);
-      if(chordTimer)clearInterval(chordTimer);
-      if(audioContext&&audioContext.state==='running')audioContext.suspend();
       updateButton();
     }
     music.addEventListener('click',()=>{
-      if(enabled&&audioContext?.state==='running'){stopMusic();return;}
+      if(enabled&&!audio.paused){stopMusic();return;}
       startMusic();
     });
+    audio.addEventListener('play',updateButton);
+    audio.addEventListener('pause',updateButton);
+    audio.addEventListener('error',updateButton);
     updateButton();
     if(enabled){
       startMusic();
       const unlockOnGesture=(event)=>{
         if(event.target.closest('.music-toggle'))return;
         document.removeEventListener('pointerdown',unlockOnGesture);
-        if(enabled&&audioContext&&audioContext.state!=='running')startMusic();
+        if(enabled&&audio.paused)startMusic();
       };
       document.addEventListener('pointerdown',unlockOnGesture,{passive:true});
     }
