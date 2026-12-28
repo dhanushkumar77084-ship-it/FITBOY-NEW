@@ -28,3 +28,111 @@
 .download-btn{min-width:190px}
 .download-btn:disabled{opacity:1}
 @media(max-width:600px){.brand{gap:7px}.brand-name{font-size:19px}.navbar nav a{font-size:13px}.section-heading p{font-size:16px}}
+
+
+/* FITBOY motion enhancements — preserves the existing theme and layout */
+
+/* Cross-document page transitions for same-origin pages */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: fitboy-page-out .22s ease both;
+}
+::view-transition-new(root) {
+  animation: fitboy-page-in .32s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes fitboy-page-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes fitboy-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animated hero glow using the existing FITBOY blue palette */
+.hero {
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 10% 12%;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 35% 45%, rgba(66,169,203,.28), transparent 58%),
+    radial-gradient(ellipse at 70% 55%, rgba(40,87,123,.34), transparent 62%);
+  filter: blur(34px);
+  opacity: .72;
+  transform: scale(.92);
+  animation: fitboy-hero-glow 11s ease-in-out infinite alternate;
+}
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes fitboy-hero-glow {
+  0% { transform: translate3d(-2%, 1%, 0) scale(.92); opacity: .52; }
+  50% { transform: translate3d(2%, -2%, 0) scale(1.06); opacity: .82; }
+  100% { transform: translate3d(-1%, 2%, 0) scale(.98); opacity: .64; }
+}
+
+/* Subtle 3D lift and cover zoom for game cards */
+.game-grid {
+  perspective: 1100px;
+}
+.game-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition:
+    transform .34s cubic-bezier(.2,.75,.25,1),
+    box-shadow .34s ease,
+    border-color .34s ease;
+}
+.game-card .game-cover img {
+  transform: translateZ(0) scale(1);
+  transition: transform .55s cubic-bezier(.2,.75,.25,1);
+}
+.game-card .game-info {
+  transform: translateZ(10px);
+  transition: transform .34s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .game-card:hover {
+    transform: translateY(-9px) rotateX(3deg) rotateY(-2deg) scale(1.015);
+    box-shadow: 0 20px 38px rgba(0,0,0,.28);
+    border-color: rgba(66,169,203,.55);
+  }
+  .game-card:hover .game-cover img {
+    transform: translateZ(0) scale(1.075);
+  }
+  .game-card:hover .game-info {
+    transform: translateZ(14px);
+  }
+}
+.game-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Keep motion comfortable and accessible */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .game-card,
+  .game-card .game-cover img,
+  .game-card .game-info,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .game-card:hover {
+    transform: none;
+  }
+  .game-card:hover .game-cover img {
+    transform: none;
+  }
+}
