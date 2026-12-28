@@ -18,14 +18,14 @@ Open `data/games.json` and add a new object inside the array. Example:
   "releaseDate": "YYYY-MM-DD",
   "platforms": ["PC", "PlayStation"],
   "screenshots": ["https://example.com/screenshot.jpg"],
-  "officialUrl": "https://official-publisher-or-authorized-store.example"
+  "gameUrl": "https://official-publisher-or-authorized-store.example"
 }
 ```
 
 - Give every game a unique lowercase `id`; use hyphens instead of spaces.
 - Paste the direct, publicly accessible cover image URL between the quotes after `coverImage`.
 - Paste optional screenshot URLs inside the `screenshots` array.
-- Put the official publisher page or an authorized store page in `officialUrl`.
+- Put the game page URL you want the button to open in `officialUrl`.
 - When adding another game, put a comma between the JSON objects. Keep the outer square brackets.
 - Do not paste an ordinary webpage URL into `coverImage`; it must be a direct image URL.
 
@@ -33,7 +33,7 @@ Open `data/games.json` and add a new object inside the array. Example:
 
 - Cover image: `"coverImage": "PASTE_IMAGE_URL_HERE"`
 - Screenshots: `"screenshots": ["PASTE_SCREENSHOT_URL_HERE"]`
-- Official game page: `"officialUrl": "PASTE_OFFICIAL_PAGE_URL_HERE"`
+- Game page URL: `"gameUrl": "PASTE_OFFICIAL_PAGE_URL_HERE"`
 
 ## Project structure
 
