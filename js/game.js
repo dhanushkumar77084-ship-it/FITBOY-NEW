@@ -83,31 +83,40 @@
         button.textContent='DOWNLOAD';
         let remaining=10;
         let countdown=null;
+        const progress=document.createElement('div');
+        progress.className='download-progress';
+        progress.setAttribute('role','timer');
+        progress.setAttribute('aria-label','Download countdown');
+        progress.innerHTML='<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"></circle><circle class="progress-value" cx="36" cy="36" r="30"></circle></svg><strong>10</strong>';
+        const number=progress.querySelector('strong');
+        const ring=progress.querySelector('.progress-value');
         button.addEventListener('click',()=>{
           if(button.dataset.ready==='true'){
             window.location.assign(validUrl);
             return;
           }
           if(countdown)return;
+          progress.classList.add('visible');
           button.disabled=true;
-          button.textContent='PLEASE WAIT 10s';
+          button.textContent='PLEASE WAIT';
           countdown=window.setInterval(()=>{
             remaining-=1;
-            if(remaining>0){
-              button.textContent='PLEASE WAIT '+remaining+'s';
-            }else{
+            number.textContent=String(Math.max(remaining,0));
+            ring.style.strokeDashoffset=String(188.5-(188.5*(10-remaining)/10));
+            if(remaining<=0){
               window.clearInterval(countdown);
               countdown=null;
+              progress.classList.remove('visible');
               button.dataset.ready='true';
               button.disabled=false;
-              button.textContent='GO TO PAGE ↗';
+              button.textContent='GO TO CONTENT ↗';
             }
           },1000);
         });
-        copy.append(button);
+        copy.append(button,progress);
         const note=document.createElement('p');
         note.className='download-note';
-        note.textContent='Click DOWNLOAD, wait 10 seconds, then click GO TO PAGE to continue to the game page.';
+        note.textContent='Click DOWNLOAD, wait for the circular countdown, then click GO TO CONTENT.';
         copy.append(note);
       }else{
         const note=document.createElement('p');
