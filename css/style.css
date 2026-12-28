@@ -404,3 +404,25 @@ main, footer { width: 100%; }
   .music-eq b{animation:none}
   .back-to-top{transition:none}
 }
+
+
+/* Keep the hero scroll hint separate from the Explore Games button */
+.hero .scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+@media (max-width: 600px) {
+  .hero .scroll-hint {
+    bottom: 14px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
