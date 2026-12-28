@@ -285,3 +285,72 @@
     transform: none;
   }
 }
+
+
+/* Responsive alignment polish + data-driven discovery additions */
+.navbar { gap: 18px; }
+.navbar nav { align-items: center; justify-content: center; flex-wrap: wrap; }
+.navbar nav a { line-height: 1.4; }
+main, footer { width: 100%; }
+.hero { min-height: clamp(560px, 78vh, 820px); }
+.game-grid { align-items: stretch; }
+.game-card { min-width: 0; height: 100%; display: flex; flex-direction: column; }
+.game-cover { width: 100%; aspect-ratio: 4 / 5; flex: 0 0 auto; }
+.game-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.game-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.game-info h3 { width: 100%; min-height: 2.5em; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.game-info span { line-height: 1.45; }
+.library, .detail-page { width: min(100%, 1180px); margin-inline: auto; }
+.library .section-heading { padding-inline: 12px; }
+.toolbar { width: min(100%, 920px); }
+.toolbar input { min-width: 0; }
+.detail-layout { grid-template-columns: minmax(250px, 350px) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 48px); }
+.detail-copy { min-width: 0; }
+.detail-cover { width: 100%; max-width: 350px; aspect-ratio: 3 / 4; overflow: hidden; justify-self: center; }
+.detail-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.detail-copy .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.detail-copy .game-grid img { display: block; aspect-ratio: 16 / 10; object-fit: cover; }
+.detail-copy .download-btn { max-width: 100%; }
+.meta div { min-width: 0; overflow-wrap: anywhere; }
+.meta span { line-height: 1.5; }
+.stats-strip { position: relative; z-index: 1; width: min(100%, 850px); margin: -22px auto 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.stat-card { min-width: 0; padding: 20px 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,.12); backdrop-filter: blur(12px); }
+.stat-card strong { display: block; color: var(--ink); font-size: clamp(25px, 4vw, 34px); font-weight: 900; font-variant-numeric: tabular-nums; }
+.stat-card span { display: block; margin-top: 6px; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: 2px; }
+.library-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.results-count { color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: 1.5px; }
+.sort-control { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; font-weight: 900; letter-spacing: 1px; }
+.sort-control select { min-height: 42px; max-width: 100%; padding: 0 34px 0 13px; border: 1px solid var(--line); border-radius: 11px; background: #102f46; color: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+.sort-control select:focus-visible, .toolbar input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .detail-layout { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
+  .stats-strip { width: min(100%, 760px); }
+}
+@media (max-width: 600px) {
+  .navbar { justify-content: center; }
+  .navbar .brand { margin-right: auto; }
+  .navbar nav { order: 3; width: 100%; justify-content: center; padding-top: 8px; border-top: 1px solid rgba(24,59,85,.12); }
+  .theme-toggle { flex: 0 0 auto; }
+  .hero { min-height: 620px; padding-inline: 8px; }
+  .stats-strip { margin: -8px auto 12px; gap: 8px; }
+  .stat-card { padding: 16px 6px; border-radius: 13px; }
+  .stat-card span { font-size: 9px; letter-spacing: 1px; }
+  .library-controls { align-items: flex-start; }
+  .sort-control { width: 100%; justify-content: space-between; }
+  .sort-control select { flex: 1; }
+  .detail-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .detail-cover { width: min(100%, 330px); margin-inline: auto; }
+  .detail-copy { width: 100%; }
+  .detail-copy .download-btn { width: 100%; }
+  .meta { gap: 9px; }
+}
+@media (max-width: 380px) {
+  body { padding-inline: 12px; }
+  .navbar { padding-inline: 10px; }
+  .navbar nav { gap: 16px; }
+  .navbar nav a { font-size: 12px; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .game-info { padding: 11px 10px 13px; }
+  .game-info h3 { font-size: 13px; }
+  .meta { grid-template-columns: minmax(0, 1fr); }
+}
