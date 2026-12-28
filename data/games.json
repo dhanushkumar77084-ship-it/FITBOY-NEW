@@ -1,14 +1,15 @@
 [
   {
-    "id": "sample-game",
+    "id": "sample-adventure",
     "name": "Sample Adventure",
     "genre": "Adventure",
     "coverImage": "",
-    "description": "Sample entry. Replace this with accurate information about a game.",
-    "developer": "Example Studio",
-    "publisher": "Example Publisher",
-    "releaseDate": "2026",
+    "description": "Example entry. Replace this text with an accurate game description.",
+    "developer": "Developer name",
+    "publisher": "Publisher name",
+    "releaseDate": "YYYY-MM-DD",
     "platforms": ["PC"],
-    "downloadUrl": ""
+    "screenshots": [],
+    "officialUrl": ""
   }
 ]
