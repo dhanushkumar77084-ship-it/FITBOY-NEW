@@ -433,3 +433,9 @@ main, footer { width: 100%; }
     letter-spacing: 2px;
   }
 }
+
+
+/* Homepage platform sections — Mobile and PC game grids */
+.platform-section + .platform-section { padding-top: 28px; }
+.platform-section .game-grid { align-items: stretch; }
+.platform-section .empty { grid-column: 1 / -1; }
