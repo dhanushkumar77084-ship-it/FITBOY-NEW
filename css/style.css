@@ -457,3 +457,14 @@ main, footer { width: 100%; }
 .platform-library .game-grid{max-width:1180px;margin:0 auto}
 @media(max-width:600px){.platform-card-grid{grid-template-columns:minmax(0,1fr);gap:16px}.platform-card{aspect-ratio:16/9;border-radius:17px}.platform-card-content{padding:24px}.platform-card-content strong{font-size:42px}}
 @media(prefers-reduced-motion:reduce){.platform-card,.platform-card>img{transition:none!important}}
+
+/* Multi-part download layout */
+.download-section{margin-top:28px}
+.download-section>h2{font-size:24px;margin:0 0 16px}
+.download-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.download-part{min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.download-part h3{margin:0;font-size:15px;overflow-wrap:anywhere}
+.download-part .download-btn{width:100%;min-width:0;margin-top:0}
+.download-part .download-progress{margin:4px auto}
+.download-part .download-note{margin-top:0}
+@media(max-width:600px){.download-parts{grid-template-columns:minmax(0,1fr)}}
