@@ -348,4 +348,22 @@
       }
     ]
   }
+  [
+  {
+    "id": "red-dead-redemption",
+    "name": "Red Dead Redemption",
+    "genre": "Action-Adventure, Open World",
+    "coverImage": "https://media-rockstargames-com.akamaized.net/tina-uploads/tina-modules/reddeadredemption/6f72845c8d9ae37e77623350b8915bfb2ca8f59c.jpg",
+    "description": "Red Dead Redemption is an open-world western action-adventure game that follows John Marston, a former outlaw forced to hunt down members of his old gang to save his family. Players ride horses, take part in gunfights and explore the American frontier and Mexico.",
+    "developer": "Rockstar San Diego",
+    "publisher": "Rockstar Games",
+    "releaseDate": "2010-05-18",
+    "platforms": ["Android"],
+    "screenshots": [
+      "https://tse2.mm.bing.net/th/id/OIP.8-mAbH6oQ1YVXjFaR5wNngHaEv?r=0&w=1686&h=1080&rs=1&pid=ImgDetMain&o=7&rm=3","https://i.ytimg.com/vi/wmKH24vdxis/maxresdefault.jpg"
+    ],
+    "gameUrl": "https://apkvision.org/games/action/red-dead-redemption-28496/download/v1.58.63226194-mod/"
+  }
+]
+  
 ]
