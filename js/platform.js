@@ -10,6 +10,17 @@ const empty=document.querySelector('#platform-empty');
 if(!allowed.includes(platform)){title.textContent='Platform not found';description.textContent='Please return home and choose Mobile or PC.';empty.hidden=false;empty.textContent='Invalid platform selection.';return;}
 const label=platform==='mobile'?'Mobile':'PC';
 document.title=label+' Games — FITBOY';
+const platformDescription='Browse '+label+' games on FITBOY. Explore titles and check game information by platform.';
+const descriptionMeta=document.head.querySelector('meta[name="description"]');
+if(descriptionMeta)descriptionMeta.content=platformDescription;
+const canonical=document.head.querySelector('link[rel="canonical"]');
+if(canonical)canonical.href=window.location.origin+window.location.pathname+'?type='+platform;
+const ogTitle=document.head.querySelector('meta[property="og:title"]');
+if(ogTitle)ogTitle.content=label+' Games | FITBOY';
+const ogDescription=document.head.querySelector('meta[property="og:description"]');
+if(ogDescription)ogDescription.content=platformDescription;
+const ogUrl=document.head.querySelector('meta[property="og:url"]');
+if(ogUrl)ogUrl.content=window.location.origin+window.location.pathname+'?type='+platform;
 title.textContent=label+' Games.';
 eyebrow.textContent=label.toUpperCase()+' COLLECTION';
 description.textContent='Explore games available for '+label+'.';
