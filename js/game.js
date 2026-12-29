@@ -52,7 +52,7 @@
         if(!safeUrl)return;
         const item=document.createElement('div');item.className='download-part';
         const label=document.createElement('h3');label.textContent=part.label||(groupTitle==='Direct Download'?'Direct Link':'Part '+(index+1));
-        const button=document.createElement('button');button.type='button';button.className='download-btn';button.textContent='DOWNLOAD';
+        const button=document.createElement('button');button.type='button';button.className='download-btn';button.textContent=part.label&&/^Download (APK|OBB)$/i.test(part.label)?part.label.toUpperCase():'DOWNLOAD';
         const progress=document.createElement('div');progress.className='download-progress';progress.setAttribute('role','timer');progress.setAttribute('aria-label','Download countdown');
         progress.innerHTML='<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"></circle><circle class="progress-value" cx="36" cy="36" r="30"></circle></svg><strong>10</strong>';
         const number=progress.querySelector('strong'),ring=progress.querySelector('.progress-value');
