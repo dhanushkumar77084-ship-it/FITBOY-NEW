@@ -9,6 +9,44 @@
       target.innerHTML='<p class="empty">Game not found. <a href="games.html">Back to games</a></p>';
       return;
     }
+    // Update search and social metadata for the selected game.
+    const pageUrl=window.location.origin+window.location.pathname+'?id='+encodeURIComponent(game.id);
+    document.title=game.name+' — Game Details | FITBOY';
+    const setMeta=(selector,attribute,value)=>{
+      let node=document.head.querySelector(selector);
+      if(!node){node=document.createElement('meta');if(selector.startsWith('meta[name='))node.name=selector.match(/name="([^"]+)"/)[1];else node.setAttribute('property',selector.match(/property="([^"]+)"/)[1]);document.head.append(node);}
+      node.setAttribute(attribute,value);
+    };
+    const pageDescription=(game.description||('Explore '+game.name+' game information, genre and platform details on FITBOY.')).replace(/\\s+/g,' ').slice(0,155);
+    setMeta('meta[name="description"]','content',pageDescription);
+    setMeta('meta[property="og:title"]','content',game.name+' | FITBOY');
+    setMeta('meta[property="og:description"]','content',pageDescription);
+    setMeta('meta[property="og:url"]','content',pageUrl);
+    setMeta('meta[property="og:type"]','content','article');
+    setMeta('meta[name="twitter:title"]','content',game.name+' | FITBOY');
+    setMeta('meta[name="twitter:description"]','content',pageDescription);
+    if(game.coverImage){
+      setMeta('meta[property="og:image"]','content',game.coverImage);
+    }
+    let canonical=document.head.querySelector('link[rel="canonical"]');
+    if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}
+    canonical.href=pageUrl;
+    const structuredData={
+      '@context':'https://schema.org',
+      '@type':'VideoGame',
+      name:game.name,
+      description:pageDescription,
+      genre:game.genre||undefined,
+      gamePlatform:Array.isArray(game.platforms)?game.platforms:undefined,
+      applicationCategory:'Game'
+    };
+    if(game.coverImage)structuredData.image=game.coverImage;
+    if(game.developer)structuredData.author={'@type':'Organization',name:game.developer};
+    if(game.publisher)structuredData.publisher={'@type':'Organization',name:game.publisher};
+    const schema=document.createElement('script');
+    schema.type='application/ld+json';
+    schema.textContent=JSON.stringify(structuredData);
+    document.head.append(schema);
     const layout=document.createElement('div');
     layout.className='detail-layout';
     const cover=document.createElement('div');
