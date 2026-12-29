@@ -53,7 +53,26 @@ function renderGenres(){
     button.textContent=genre;
     button.addEventListener('click',()=>{
       activeGenre=genre;
-      renderGenres();
+      const listSchema={
+      '@context':'https://schema.org',
+      '@type':'CollectionPage',
+      name:'Games Library | FITBOY',
+      url:window.location.origin+window.location.pathname,
+      mainEntity:{
+        '@type':'ItemList',
+        itemListElement:allGames.map((game,index)=>({
+          '@type':'ListItem',
+          position:index+1,
+          name:game.name,
+          url:window.location.origin+'/game.html?id='+encodeURIComponent(game.id)
+        }))
+      }
+    };
+    const schema=document.createElement('script');
+    schema.type='application/ld+json';
+    schema.textContent=JSON.stringify(listSchema);
+    document.head.append(schema);
+    renderGenres();
       renderGames();
     });
     categories.append(button);
