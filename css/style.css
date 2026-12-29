@@ -439,3 +439,21 @@ main, footer { width: 100%; }
 .platform-section + .platform-section { padding-top: 28px; }
 .platform-section .game-grid { align-items: stretch; }
 .platform-section .empty { grid-column: 1 / -1; }
+
+
+/* Platform chooser — homepage shows only two clickable category covers */
+.platform-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1080px;margin:0 auto}
+.platform-card{position:relative;isolation:isolate;display:block;min-width:0;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#173e5a,#247da5);color:#fff;text-decoration:none;box-shadow:0 16px 38px rgba(0,0,0,.2);transition:transform .3s ease,box-shadow .3s ease}
+.platform-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.2,.75,.25,1)}
+.platform-card-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,16,29,.82),rgba(3,16,29,.28) 75%),linear-gradient(0deg,rgba(3,16,29,.5),transparent 65%)}
+.platform-card-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(20px,4vw,46px);gap:10px}
+.platform-card-content small{font-size:11px;font-weight:900;letter-spacing:2.2px;color:#c5e8f7}
+.platform-card-content strong{font-size:clamp(32px,5vw,62px);font-weight:950;letter-spacing:1px;line-height:1}
+.platform-card-content em{margin-top:8px;font-size:11px;font-style:normal;font-weight:900;letter-spacing:1.5px}
+@media(hover:hover) and (pointer:fine){.platform-card:hover{transform:translateY(-7px);box-shadow:0 22px 46px rgba(0,0,0,.3)}.platform-card:hover>img{transform:scale(1.06)}}
+.platform-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.platform-library{min-height:75vh}
+.platform-library .section-heading{margin-bottom:34px}
+.platform-library .game-grid{max-width:1180px;margin:0 auto}
+@media(max-width:600px){.platform-card-grid{grid-template-columns:minmax(0,1fr);gap:16px}.platform-card{aspect-ratio:16/9;border-radius:17px}.platform-card-content{padding:24px}.platform-card-content strong{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.platform-card,.platform-card>img{transition:none!important}}
