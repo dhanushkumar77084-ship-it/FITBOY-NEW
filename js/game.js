@@ -17,7 +17,7 @@
       if(!node){node=document.createElement('meta');if(selector.startsWith('meta[name='))node.name=selector.match(/name="([^"]+)"/)[1];else node.setAttribute('property',selector.match(/property="([^"]+)"/)[1]);document.head.append(node);}
       node.setAttribute(attribute,value);
     };
-    const pageDescription=(game.description||('Explore '+game.name+' game information, genre and platform details on FITBOY.')).replace(/\\s+/g,' ').slice(0,155);
+    const pageDescription=(game.description||('Explore '+game.name+' game information, genre and platform details on FITBOY.')).replace(/\s+/g,' ').slice(0,155);
     setMeta('meta[name="description"]','content',pageDescription);
     setMeta('meta[property="og:title"]','content',game.name+' | FITBOY');
     setMeta('meta[property="og:description"]','content',pageDescription);
