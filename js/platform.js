@@ -16,7 +16,7 @@ description.textContent='Explore games available for '+label+'.';
 (async()=>{
 try{
 const games=await loadGameData();
-const matches=games.filter(game=>Array.isArray(game.platforms)&&game.platforms.some(value=>String(value).trim().toLowerCase()===platform));
+const matches=games.filter(game=>Array.isArray(game.platforms)&&game.platforms.some(value=>{const normalized=String(value).trim().toLowerCase();return normalized===platform||(platform==='mobile'&&normalized==='android');}));
 if(matches.length){grid.replaceChildren(...matches.map(createGameCard));empty.hidden=true;}
 else{grid.replaceChildren();empty.hidden=false;empty.textContent='No '+label+' games added yet. Check back soon!';}
 }catch(error){grid.replaceChildren();empty.hidden=false;empty.textContent='Games could not be loaded. Please refresh the page.';console.error('FITBOY platform games error:',error);}
