@@ -85,7 +85,7 @@
     }
     if(downloadSection.children.length){
       const note=document.createElement('p');note.className='download-note';
-      note.textContent=isAndroid?'APK and OBB downloads have separate buttons and independent countdowns.':'Direct link and each part have separate buttons and independent countdowns.';
+      note.textContent='Click to Download';
       downloadSection.append(note);copy.append(downloadSection);
     }else{const note=document.createElement('p');note.textContent='Download links will be added soon.';copy.append(note);}
     layout.append(cover,copy);target.replaceChildren(layout);
