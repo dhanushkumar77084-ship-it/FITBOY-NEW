@@ -28,6 +28,25 @@ description.textContent='Explore games available for '+label+'.';
 try{
 const games=await loadGameData();
 const matches=games.filter(game=>Array.isArray(game.platforms)&&game.platforms.some(value=>{const normalized=String(value).trim().toLowerCase();return normalized===platform||(platform==='mobile'&&normalized==='android');}));
+const listSchema={
+  '@context':'https://schema.org',
+  '@type':'CollectionPage',
+  name:label+' Games | FITBOY',
+  url:window.location.origin+window.location.pathname+'?type='+platform,
+  mainEntity:{
+    '@type':'ItemList',
+    itemListElement:matches.map((game,index)=>({
+      '@type':'ListItem',
+      position:index+1,
+      name:game.name,
+      url:window.location.origin+'/game.html?id='+encodeURIComponent(game.id)
+    }))
+  }
+};
+const schema=document.createElement('script');
+schema.type='application/ld+json';
+schema.textContent=JSON.stringify(listSchema);
+document.head.append(schema);
 if(matches.length){grid.replaceChildren(...matches.map(createGameCard));empty.hidden=true;}
 else{grid.replaceChildren();empty.hidden=false;empty.textContent='No '+label+' games added yet. Check back soon!';}
 }catch(error){grid.replaceChildren();empty.hidden=false;empty.textContent='Games could not be loaded. Please refresh the page.';console.error('FITBOY platform games error:',error);}
