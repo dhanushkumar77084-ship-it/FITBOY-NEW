@@ -7,6 +7,12 @@ let allGames=[];
 let activeGenre='All';
 let activeSort='featured';
 
+function getGameGenres(game){
+  const value=game.genre;
+  if(Array.isArray(value))return value.map(item=>String(item).trim()).filter(Boolean);
+  return String(value||'').split(',').map(item=>item.trim()).filter(Boolean);
+}
+
 function makeGameCard(game){
   const card=document.createElement('a');
   card.className='game-card';
@@ -45,7 +51,7 @@ function makeGameCard(game){
 function renderGenres(){
   if(!categories)return;
   categories.replaceChildren();
-  const genres=['All',...new Set(allGames.map(game=>game.genre).filter(Boolean))];
+  const genres=['All',...new Set(allGames.flatMap(getGameGenres))];
   genres.forEach(genre=>{
     const button=document.createElement('button');
     button.type='button';
@@ -84,7 +90,7 @@ function renderGames(){
   const query=(searchInput?.value||'').trim().toLowerCase();
   const filtered=allGames.filter(game=>{
     const matchesText=[game.name,game.genre,game.description].filter(Boolean).join(' ').toLowerCase().includes(query);
-    const matchesGenre=activeGenre==='All'||game.genre===activeGenre;
+    const matchesGenre=activeGenre==='All'||getGameGenres(game).includes(activeGenre);
     return matchesText&&matchesGenre;
   });
   const sorted=[...filtered];
